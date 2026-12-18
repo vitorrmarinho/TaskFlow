@@ -26,6 +26,14 @@ public class ProjectController {
     public Project buscarPorId(@PathVariable Long id){
         return service.buscarPorId(id);
     }
+    @DeleteMapping("/{id}")
+    public void deletarProjeto(@PathVariable Long id){
+        service.deletar(id);
+    }
+    @PutMapping("/{id}")
+    public Project editarProjeto(@PathVariable Long id, @RequestBody Project dados){
+        return service.editarProjeto(id, dados);
+    }
 
 }
 
