@@ -22,6 +22,9 @@ public class ProjectService {
         return repository.save(project);
     }
     public void deletar(Long id){
+        if(!repository.existsById(id)){
+            throw new ProjectNotFoundException(id);
+        }
         repository.deleteById(id);
     }
     public Project editarProjeto(Long id, Project dados){
