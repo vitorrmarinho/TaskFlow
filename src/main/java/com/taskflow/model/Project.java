@@ -42,8 +42,8 @@ public class Project {
    public LocalDateTime getCreatedAt(){
        return createdAt;
    }
-    @PrePersist
-    void aoCriar() {
+   @PrePersist
+   void aoCriar() {
         createdAt = LocalDateTime.now();
     }
 }
